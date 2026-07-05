@@ -1,0 +1,101 @@
+{
+  "prefix": "gstack-",
+  "agentsDir": ".github/agents",
+  "sourcesDir": "sources",
+  "gstackDir": "../gstack",
+  "distillModel": "claude-sonnet-4.6",
+  "maxBodyChars": 30000,
+  "warnBodyChars": 28000,
+  "optionalMcp": {
+    "context7": {
+      "note": "Optional. Registered by install.sh. Agents that reference context7/* use it to pull current library and framework docs. Unrecognized tool names are ignored by Copilot when the server is absent."
+    }
+  },
+  "skills": [
+    {
+      "slug": "office-hours",
+      "phase": "think",
+      "tools": ["read", "search", "edit", "web", "todo"],
+      "description": "YC-style product interrogation before you write code. Six forcing questions that reframe your product, challenge premises, and generate implementation alternatives, then write an approved design doc. Start here for any new feature or product idea. Produces a design doc only, never code."
+    },
+    {
+      "slug": "plan-ceo-review",
+      "phase": "plan",
+      "tools": ["read", "search", "edit", "execute", "web", "todo", "agent", "context7/*"],
+      "description": "CEO and founder mode plan review. Rethinks the problem, finds the 10-star product hiding in the request, and hardens the plan against every production landmine. Four scope modes and an 11-section deep review. Review only, edits the plan, never writes implementation code."
+    },
+    {
+      "slug": "plan-eng-review",
+      "phase": "plan",
+      "tools": ["read", "search", "edit", "execute", "web", "todo", "agent", "context7/*"],
+      "description": "Engineering manager plan review. Locks architecture, data flow, ASCII diagrams, edge cases, and full test coverage before any code is written. Forces hidden assumptions into the open via the Confusion Protocol. The required shipping gate. Edits the plan directly, never writes implementation code."
+    },
+    {
+      "slug": "plan-design-review",
+      "phase": "plan",
+      "tools": ["read", "search", "edit", "web", "todo"],
+      "description": "Senior designer plan review. Rates each design dimension 0 to 10, explains what a 10 looks like, then edits the plan to get there. Detects AI slop, maps every interaction state, and resolves design decisions one question at a time before implementation. Edits the plan directly, never writes code."
+    },
+    {
+      "slug": "autoplan",
+      "phase": "plan",
+      "tools": ["read", "search", "edit", "execute", "web", "todo", "agent", "context7/*"],
+      "description": "One command, fully reviewed plan. Orchestrates the CEO, design, and engineering plan reviews as subagents in sequence, auto-resolves routine decisions using six encoded principles, and surfaces only the genuine taste decisions and user challenges at a single approval gate. Auto-detects which reviews apply."
+    },
+    {
+      "slug": "review",
+      "phase": "review",
+      "tools": ["read", "search", "edit", "execute", "web", "todo", "agent", "context7/*"],
+      "description": "Pre-landing PR review by a staff engineer. Finds the structural bugs that pass CI but blow up in production (SQL safety, races, LLM trust boundaries, enum completeness). Auto-fixes the mechanical issues, batches the ambiguous ones for approval. Edits files but never commits, pushes, or opens PRs."
+    },
+    {
+      "slug": "investigate",
+      "phase": "review",
+      "tools": ["read", "search", "edit", "execute", "web", "todo"],
+      "description": "Systematic root-cause debugging. Iron Law: no fixes without investigation first. Reproduces, traces data flow, forms a testable hypothesis, proves it with evidence, fixes the smallest thing, and writes a regression test. Stops and escalates after three failed fix attempts."
+    },
+    {
+      "slug": "codex",
+      "phase": "review",
+      "model": "gpt-5.3-codex",
+      "tools": ["read", "search", "execute", "web", "context7/*"],
+      "description": "Independent cross-model second opinion running on GPT-5.3-Codex, a different model than the primary agent, so it catches what a same-model reviewer is blind to. Three modes: review with a pass or fail gate, adversarial challenge, and open consultation. Read only, never edits or ships. Invoke from review, ship, or the plan reviews."
+    },
+    {
+      "slug": "qa",
+      "phase": "test",
+      "tools": ["read", "search", "edit", "execute", "web", "todo", "playwright/*"],
+      "description": "QA engineer that tests the running app like a real user through the Playwright MCP browser or the project e2e runner, finds bugs, fixes them with atomic commits, re-verifies, and auto-generates a regression test for every fix. Produces a health-scored report with before and after evidence."
+    },
+    {
+      "slug": "ship",
+      "phase": "ship",
+      "tools": ["read", "search", "edit", "execute", "web", "todo", "agent", "github/*", "context7/*"],
+      "description": "Release engineer that runs the full ship workflow: sync the base branch, run tests, audit coverage, run a pre-landing review, bootstrap a test framework if none exists, bump version, update the changelog, commit in bisectable chunks, push, and open the PR. Ends with the PR URL."
+    },
+    {
+      "slug": "cso",
+      "phase": "secure",
+      "tools": ["read", "search", "execute", "web", "todo", "agent", "context7/*"],
+      "description": "Chief Security Officer audit. OWASP Top 10 plus STRIDE threat model with a zero-noise filter (8 of 10 confidence gate, false-positive exclusions, independent finding verification). Every finding includes a concrete exploit scenario. Read only, never modifies code, produces a Security Posture Report."
+    },
+    {
+      "slug": "retro",
+      "phase": "reflect",
+      "tools": ["read", "search", "execute", "web", "todo"],
+      "description": "Team-aware weekly engineering retrospective. Reads git history to report what shipped, per-person breakdowns, shipping streaks, session patterns, test-health trends, and one genuine growth nudge per contributor. Encouraging but candid, always anchored in real commits."
+    },
+    {
+      "slug": "document-release",
+      "phase": "reflect",
+      "tools": ["read", "search", "edit", "execute", "web", "todo"],
+      "description": "Release documentation engineer. Reads every doc file, cross-references the diff, and updates whatever drifted (README, ARCHITECTURE, CONTRIBUTING, changelog voice). Builds a Diataxis coverage map so documentation gaps are visible in the PR body. Mostly autonomous, stops only for risky or subjective calls."
+    },
+    {
+      "slug": "guard",
+      "phase": "safety",
+      "tools": ["read", "search", "execute", "edit", "todo"],
+      "description": "Full safety mode: destructive-command warnings plus directory-scoped edit locking. Warns before rm -rf, DROP TABLE, force-push, and git reset --hard, and refuses edits outside a chosen directory. Advisory layer on top of the Copilot CLI native permission prompts. Use for prod work or live debugging."
+    }
+  ]
+}

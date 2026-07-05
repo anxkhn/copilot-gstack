@@ -1,0 +1,15 @@
+{
+  "name": "copilot-gstack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "gstack ported to GitHub Copilot CLI as custom agents.",
+  "scripts": {
+    "build": "node scripts/convert.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:live": "node scripts/verify.mjs --live",
+    "distill": "node scripts/convert.mjs --distill-missing",
+    "list": "node scripts/convert.mjs --list"
+  },
+  "license": "MIT"
+}
